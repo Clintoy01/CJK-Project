@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap');
+
+.dark {
+  --bg-base:        #0b0d14;
+  --bg-surface:     #111420;
+  --bg-card:        #161927;
+  --bg-card-hover:  #1c2133;
+  --border:         rgba(255,255,255,0.06);
+  --text-primary:   #e8ecf5;
+  --text-secondary: #8892a4;
+  --text-muted:     #4a5568;
+  --sidebar-bg:     #0d1018;
+  --sidebar-border: rgba(255,255,255,0.05);
+  --topbar-bg:      rgba(11,13,20,0.85);
+  --input-bg:       rgba(255,255,255,0.04);
+  --accent-1:       #7c6af7;
+  --accent-2:       #3ecfcf;
+  --accent-3:       #f97b6b;
+  --accent-4:       #f5c842;
+  --shadow:         0 8px 32px rgba(0,0,0,0.4);
+}
+
+.light {
+  --bg-base:        #f0f2f8;
+  --bg-surface:     #e8eaf2;
+  --bg-card:        #ffffff;
+  --bg-card-hover:  #f5f7ff;
+  --border:         rgba(0,0,0,0.07);
+  --text-primary:   #1a1f36;
+  --text-secondary: #5a6484;
+  --text-muted:     #9ba5bf;
+  --sidebar-bg:     #1a1f36;
+  --sidebar-border: rgba(255,255,255,0.06);
+  --topbar-bg:      rgba(240,242,248,0.9);
+  --input-bg:       rgba(0,0,0,0.04);
+  --accent-1:       #6c5ce7;
+  --accent-2:       #00b5b5;
+  --accent-3:       #e84040;
+  --accent-4:       #e0a800;
+  --shadow:         0 4px 24px rgba(0,0,0,0.08);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  overflow: hidden;
+}
+
+.app-root {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  transition: background 0.3s, color 0.3s;
+}

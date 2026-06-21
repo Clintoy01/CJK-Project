@@ -1,0 +1,75 @@
+.topbar {
+  background: var(--topbar-bg);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.topbar-left, .topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.icon-btn {
+  width: 36px; height: 36px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--input-bg);
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  transition: all 0.2s;
+}
+.icon-btn:hover { background: var(--bg-card); color: var(--text-primary); }
+
+.breadcrumb        { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.breadcrumb-parent  { color: var(--text-muted); }
+.breadcrumb-sep     { color: var(--accent-1); font-size: 10px; }
+.breadcrumb-current { color: var(--text-primary); font-weight: 600; }
+
+.search-bar {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 6px 14px;
+  color: var(--text-muted);
+}
+.search-bar input {
+  border: none; background: transparent;
+  color: var(--text-primary);
+  font-size: 13px; outline: none; width: 180px;
+}
+.search-bar input::placeholder { color: var(--text-muted); }
+
+.notif-btn         { position: relative; }
+.notif-badge {
+  position: absolute; top: -4px; right: -4px;
+  background: var(--accent-3); color: #fff;
+  font-size: 9px; font-weight: 700;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.theme-toggle {
+  width: 36px; height: 36px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--input-bg);
+  color: var(--accent-4);
+  cursor: pointer; font-size: 16px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+.theme-toggle:hover { background: var(--bg-card); transform: scale(1.05); }

@@ -1,0 +1,49 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["driverAdapters"]
+  engineType      = "library"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model UserRole {
+  role_id    BigInt     @id @default(autoincrement())
+  roleName   String?    @db.VarChar
+  roleDesc   String?
+  created_at DateTime   @default(now()) @db.Timestamptz(6)
+  employees  Employee[]
+
+  @@map("User Role")
+}
+
+model Employee {
+  id          BigInt   @id @default(autoincrement())
+  firstName   String   @db.VarChar
+  lastName    String   @db.VarChar
+  dateOfBirth DateTime @db.Date
+  Address     String?
+  email       String   @unique
+  phoneNumber String   @db.VarChar
+  created_at  DateTime @default(now()) @db.Timestamptz(6)
+  updated_at  DateTime @default(now()) @updatedAt @db.Timestamptz(6)
+  username    String   @unique
+  password    String
+  role_id     BigInt
+  role        UserRole @relation(fields: [role_id], references: [role_id])
+
+  @@map("Employee")
+}
+
+model Subject {
+  id          BigInt   @id @default(autoincrement())
+  subjectCode String   @unique @db.VarChar
+  subjectName String   @db.VarChar
+  description String?
+  units       Int      @default(3)
+  created_at  DateTime @default(now()) @db.Timestamptz(6)
+  updated_at  DateTime @default(now()) @updatedAt @db.Timestamptz(6)
+
+  @@map("Subject")
+}

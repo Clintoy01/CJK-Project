@@ -1,0 +1,108 @@
+/* ── StatCard ── */
+.stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex; flex-direction: column; gap: 8px;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s, background 0.2s;
+}
+.stat-card:hover { transform: translateY(-3px); background: var(--bg-card-hover); }
+
+.stat-top { display: flex; justify-content: space-between; align-items: center; }
+.stat-title {
+  font-size: 12px; color: var(--text-secondary);
+  font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px;
+}
+.stat-icon  { font-size: 20px; }
+.stat-value {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 28px; font-weight: 700; letter-spacing: 0.5px;
+}
+.stat-change { font-size: 11px; display: flex; align-items: center; gap: 4px; }
+.stat-change.up   { color: #34d399; }
+.stat-change.down { color: var(--accent-3); }
+.stat-bar       { height: 3px; background: var(--border); border-radius: 99px; margin-top: 4px; }
+.stat-bar-fill  { height: 100%; border-radius: 99px; transition: width 1s ease; }
+
+/* ── BarChart ── */
+.bar-chart {
+  display: flex; align-items: flex-end;
+  justify-content: space-between;
+  height: 160px; gap: 8px; padding-top: 8px;
+}
+.bar-col {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; height: 100%;
+  justify-content: flex-end; gap: 6px;
+}
+.bar-fill {
+  width: 100%; border-radius: 6px 6px 0 0;
+  background: linear-gradient(180deg, var(--accent-1), rgba(124,106,247,0.3));
+  min-height: 4px;
+  transition: height 0.8s cubic-bezier(.4,0,.2,1);
+  cursor: pointer;
+}
+.bar-fill:hover { background: linear-gradient(180deg, var(--accent-2), rgba(62,207,207,0.3)); }
+.bar-label { font-size: 11px; color: var(--text-muted); }
+
+/* ── DonutChart ── */
+.donut-card  { display: flex; flex-direction: column; }
+.donut-wrap  { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.donut-svg   { width: 130px; height: 130px; }
+.donut-label-main {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 18px; font-weight: 700;
+  fill: var(--text-primary);
+}
+.donut-label-sub { font-size: 9px; fill: var(--text-muted); }
+.donut-legend {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 8px 16px; width: 100%;
+}
+.legend-item {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 12px; color: var(--text-secondary);
+}
+.legend-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+/* ── OrdersTable ── */
+.orders-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.orders-table th {
+  text-align: left; font-size: 11px; font-weight: 600;
+  color: var(--text-muted); text-transform: uppercase;
+  letter-spacing: 0.5px; padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+}
+.orders-table td {
+  padding: 10px 10px; border-bottom: 1px solid var(--border);
+  color: var(--text-secondary); vertical-align: middle;
+}
+.orders-table tr:last-child td { border-bottom: none; }
+.orders-table tr:hover td      { background: var(--input-bg); }
+
+.order-id { font-family: 'Rajdhani', sans-serif; font-weight: 600; color: var(--accent-1); }
+.amount   { font-weight: 600; color: var(--text-primary); }
+.muted    { color: var(--text-muted); }
+
+.badge          { font-size: 10px; font-weight: 600; padding: 3px 10px; border-radius: 99px; text-transform: uppercase; letter-spacing: 0.4px; }
+.badge-completed  { background: rgba(52,211,153,0.12); color: #34d399; }
+.badge-pending    { background: rgba(245,200,66,0.12);  color: var(--accent-4); }
+.badge-processing { background: rgba(124,106,247,0.12); color: var(--accent-1); }
+
+/* ── TopProducts ── */
+.products-list { display: flex; flex-direction: column; gap: 14px; }
+.product-row   { display: flex; align-items: center; gap: 12px; }
+.product-rank  {
+  font-family: 'Rajdhani', sans-serif; font-size: 13px;
+  font-weight: 700; color: var(--text-muted); width: 20px; flex-shrink: 0;
+}
+.product-info   { flex: 1; display: flex; flex-direction: column; gap: 5px; }
+.product-name   { font-size: 13px; color: var(--text-primary); font-weight: 500; }
+.product-bar-bg {
+  height: 4px; background: var(--border);
+  border-radius: 99px; overflow: hidden;
+}
+.product-bar-fill  { height: 100%; border-radius: 99px; transition: width 1s ease; }
+.product-sales     { font-size: 12px; color: var(--text-muted); white-space: nowrap; }
